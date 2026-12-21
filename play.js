@@ -392,11 +392,19 @@ function askProfile() {
     if (!c) return ($("pfErr").textContent = "센터명을 입력해 주세요.");
     Tracker.setProfile(c, $("pfPlayer").value.trim());
     $("pop").querySelector(".close").style.display = "";
+    $("pop").onkeydown = $("pop").oncancel = null;
     $("pop").close();
   };
   $("pfGo").onclick = go;
-  $("pop").onkeydown = (e) => e.key === "Enter" && e.target.tagName === "INPUT" && (e.preventDefault(), go());
-  $("pop").oncancel = (e) => !Tracker.profile && e.preventDefault();
+  $("pop").onkeydown = (e) => {
+    if (e.key === "Enter" && !e.isComposing && e.target.tagName === "INPUT") {
+      e.preventDefault();
+      go();
+    }
+  };
+  $("pop").oncancel = (e) => {
+    if (!Tracker.profile) e.preventDefault();
+  };
 }
 if (!Tracker.profile) askProfile();
 const track = $("track"),
