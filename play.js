@@ -385,13 +385,13 @@ function askProfile() {
       '<label class="field">이름 또는 닉네임<input id="pfPlayer" maxlength="20" placeholder="선택 입력"></label>' +
       '<p class="err" id="pfErr"></p><button class="action" id="pfGo">시작하기</button>',
   );
-  $("pop").querySelector(".close").hidden = true;
+  $("pop").querySelector(".close").style.display = "none";
   $("pfCenter").focus();
   const go = () => {
     const c = $("pfCenter").value.trim();
     if (!c) return ($("pfErr").textContent = "센터명을 입력해 주세요.");
     Tracker.setProfile(c, $("pfPlayer").value.trim());
-    $("pop").querySelector(".close").hidden = false;
+    $("pop").querySelector(".close").style.display = "";
     $("pop").close();
   };
   $("pfGo").onclick = go;
